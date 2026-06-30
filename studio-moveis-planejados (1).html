@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Móveis Planejados — Gestão de Projetos</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --madeira: #8B5E3C;
+    --madeira-claro: #C4956A;
+    --creme: #F7F3EE;
+    --creme-escuro: #EDE6DC;
+    --grafite: #1C1917;
+    --grafite-medio: #44403C;
+    --grafite-claro: #78716C;
+    --verde: #4A6741;
+    --verde-claro: #EEF3ED;
+    --amarelo: #B45309;
+    --amarelo-claro: #FEF3C7;
+    --vermelho: #9B1C1C;
+    --vermelho-claro: #FEE2E2;
+    --azul: #1E3A5F;
+    --azul-claro: #EFF6FF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--creme);
+    color: var(--grafite);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--grafite);
+    color: var(--creme);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--madeira);
+  }
+
+  .logo-area h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    color: var(--creme);
+  }
+
+  .logo-area p {
+    font-size: 0.72rem;
+    color: var(--madeira-claro);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  .header-badge {
+    background: var(--madeira);
+    color: var(--creme);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  /* INTRO */
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .stat-card {
+    background: white;
+    border: 1px solid var(--creme-escuro);
+    padding: 20px 24px;
+    border-radius: 4px;
+  }
+
+  .stat-card .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--madeira);
+    line-height: 1;
+  }
+
+  .stat-card .label {
+    font-size: 0.75rem;
+    color: var(--grafite-claro);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* SECTION TITLE */
+  .section-header {
+    margin-bottom: 20px;
+  }
+
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--grafite);
+    letter-spacing: -0.01em;
+  }
+
+  .section-header p {
+    font-size: 0.82rem;
+    color: var(--grafite-claro);
+    margin-top: 4px;
+  }
+
+  /* FASES / TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 56px;
+  }
+
+  .fase {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0;
+    cursor: pointer;
+  }
+
+  .fase-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+  }
+
+  .fase-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--creme-escuro);
+    border: 2px solid var(--creme-escuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--grafite-claro);
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .fase-connector {
+    width: 2px;
+    flex: 1;
+    background: var(--creme-escuro);
+    min-height: 20px;
+    margin-top: 4px;
+  }
+
+  .fase:last-child .fase-connector { display: none; }
+
+  .fase-body {
+    padding: 0 0 24px 20px;
+  }
+
+  .fase-card {
+    background: white;
+    border: 1px solid var(--creme-escuro);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .fase-card:hover {
+    box-shadow: 0 4px 16px rgba(139,94,60,0.12);
+  }
+
+  .fase-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .fase-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .fase-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .fase-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--grafite);
+  }
+
+  .fase-prazo {
+    font-size: 0.75rem;
+    color: var(--grafite-claro);
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--creme);
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .fase-toggle {
+    color: var(--grafite-claro);
+    font-size: 1rem;
+    transition: transform 0.2s;
+    margin-left: 12px;
+  }
+
+  .fase-content {
+    display: none;
+    padding: 16px 20px 20px;
+    border-top: 1px solid var(--creme-escuro);
+    background: #FDFCFB;
+  }
+
+  .fase.aberta .fase-content { display: block; }
+  .fase.aberta .fase-toggle { transform: rotate(180deg); }
+  .fase.aberta .fase-card { box-shadow: 0 4px 16px rgba(139,94,60,0.12); }
+  .fase.aberta .fase-header { border-bottom-color: var(--creme-escuro); }
+  .fase.aberta .fase-dot {
+    background: var(--madeira);
+    border-color: var(--madeira);
+    color: white;
+  }
+  .fase.aberta .fase-connector { background: var(--madeira-claro); }
+
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .checklist li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.83rem;
+    color: var(--grafite-medio);
+    line-height: 1.5;
+  }
+
+  .check-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 0.6rem;
+  }
+
+  .check-icon.verde { background: var(--verde-claro); color: var(--verde); }
+  .check-icon.amarelo { background: var(--amarelo-claro); color: var(--amarelo); }
+  .check-icon.vermelho { background: var(--vermelho-claro); color: var(--vermelho); }
+
+  .alerta-box {
+    background: var(--amarelo-claro);
+    border-left: 3px solid var(--amarelo);
+    padding: 10px 14px;
+    border-radius: 0 3px 3px 0;
+    font-size: 0.78rem;
+    color: #78350F;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  .alerta-box strong { font-weight: 600; }
+
+  .info-box {
+    background: var(--azul-claro);
+    border-left: 3px solid var(--azul);
+    padding: 10px 14px;
+    border-radius: 0 3px 3px 0;
+    font-size: 0.78rem;
+    color: #1e3a5f;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  .fase-sub-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--grafite-claro);
+    margin: 14px 0 8px;
+  }
+
+  .prazo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .prazo-item {
+    background: var(--creme);
+    border: 1px solid var(--creme-escuro);
+    border-radius: 3px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .prazo-item .p-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--grafite-claro);
+    font-weight: 500;
+  }
+
+  .prazo-item .p-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--madeira);
+  }
+
+  /* RESUMO PRAZOS */
+  .resumo-prazos {
+    background: var(--grafite);
+    border-radius: 6px;
+    padding: 32px;
+    margin-bottom: 48px;
+    color: var(--creme);
+  }
+
+  .resumo-prazos h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--madeira-claro);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .prazos-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .prazos-table th {
+    text-align: left;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--grafite-claro);
+    padding: 0 0 10px;
+    border-bottom: 1px solid #2C2826;
+  }
+
+  .prazos-table td {
+    padding: 10px 0;
+    font-size: 0.82rem;
+    border-bottom: 1px solid #2C2826;
+    vertical-align: middle;
+  }
+
+  .prazos-table tr:last-child td { border-bottom: none; }
+
+  .prazos-table td:first-child { color: var(--grafite-claro); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; }
+  .prazos-table td:nth-child(2) { color: var(--creme); font-weight: 500; padding-right: 24px; }
+  .prazos-table td:nth-child(3) {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--madeira-claro);
+    font-size: 0.78rem;
+  }
+
+  .total-row td {
+    border-top: 2px solid var(--madeira);
+    padding-top: 14px !important;
+    color: var(--creme) !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+  }
+
+  .total-row td:nth-child(3) {
+    color: var(--madeira-claro) !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* DOCUMENTOS */
+  .docs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 56px;
+  }
+
+  .doc-card {
+    background: white;
+    border: 1px solid var(--creme-escuro);
+    border-radius: 4px;
+    padding: 20px;
+  }
+
+  .doc-icon {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+
+  .doc-card h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--grafite);
+    margin-bottom: 6px;
+  }
+
+  .doc-card p {
+    font-size: 0.75rem;
+    color: var(--grafite-claro);
+    line-height: 1.5;
+  }
+
+  .doc-list {
+    list-style: none;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .doc-list li {
+    font-size: 0.74rem;
+    color: var(--grafite-medio);
+    padding-left: 12px;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .doc-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--madeira-claro);
+    font-size: 0.7rem;
+  }
+
+  /* ELETROS */
+  .eletros-section {
+    margin-bottom: 48px;
+  }
+
+  .eletros-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .eletro-card {
+    background: white;
+    border: 1px solid var(--creme-escuro);
+    border-radius: 4px;
+    padding: 16px 20px;
+  }
+
+  .eletro-card h3 {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--grafite);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eletro-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .eletro-card ul li {
+    font-size: 0.75rem;
+    color: var(--grafite-claro);
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--creme-escuro);
+  }
+
+  .eletro-card ul li:last-child { border-bottom: none; }
+
+  .eletro-card ul li span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--madeira);
+    font-weight: 500;
+  }
+
+  footer {
+    background: var(--grafite);
+    color: var(--grafite-claro);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    border-top: 1px solid #2C2826;
+  }
+
+  .tag-planejamento { background: #EEF3ED; color: #4A6741; }
+  .tag-projeto { background: #EFF6FF; color: #1E3A5F; }
+  .tag-aprovacao { background: #FEF3C7; color: #B45309; }
+  .tag-producao { background: #FEE2E2; color: #9B1C1C; }
+  .tag-entrega { background: #F3F0FF; color: #5B21B6; }
+  .tag-pos { background: var(--creme-escuro); color: var(--grafite-medio); }
+
+  @media (max-width: 700px) {
+    .intro { grid-template-columns: 1fr; }
+    .docs-grid { grid-template-columns: 1fr; }
+    .eletros-grid { grid-template-columns: 1fr; }
+    .prazo-grid { grid-template-columns: 1fr; }
+    header { flex-direction: column; gap: 12px; align-items: flex-start; }
+    .container { padding: 24px 16px; }
+    .resumo-prazos { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <h1>Studio Móveis Planejados</h1>
+    <p>Processo completo de entrega de projetos</p>
+  </div>
+  <div class="header-badge">Gestão de Projetos</div>
+</header>
+
+<div class="container">
+
+  <!-- STATS -->
+  <div class="intro">
+    <div class="stat-card">
+      <div class="num">8</div>
+      <div class="label">Fases do processo</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">~47</div>
+      <div class="label">Dias úteis médios</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">30+</div>
+      <div class="label">Pontos de atenção</div>
+    </div>
+  </div>
+
+  <!-- TIMELINE DE FASES -->
+  <div class="section-header">
+    <h2>Fluxo do Projeto</h2>
+    <p>Clique em cada fase para ver detalhes, checklists e prazos</p>
+  </div>
+
+  <div class="timeline">
+
+    <!-- FASE 1 -->
+    <div class="fase" onclick="toggleFase(this)">
+      <div class="fase-line">
+        <div class="fase-dot">01</div>
+        <div class="fase-connector"></div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-card">
+          <div class="fase-header">
+            <div class="fase-header-left">
+              <span class="fase-tag tag-planejamento">Planejamento</span>
+              <span class="fase-title">Briefing & Primeiro Contato</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="fase-prazo">⏱ 1–2 dias úteis</span>
+              <span class="fase-toggle">▾</span>
+            </div>
+          </div>
+          <div class="fase-content">
+            <p class="fase-sub-title">O que coletar do cliente</p>
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Ambiente(s) que serão planejados (cozinha, dormitório, sala, escritório…)</li>
+              <li><div class="check-icon verde">✓</div> Fotos atuais do ambiente e do imóvel (todos os ângulos)</li>
+              <li><div class="check-icon verde">✓</div> Planta baixa ou croqui com medidas aproximadas</li>
+              <li><div class="check-icon verde">✓</div> Estilo desejado: referências visuais (Pinterest, Instagram)</li>
+              <li><div class="check-icon verde">✓</div> Paleta de cores preferida e materiais (MDF, MDP, madeira maciça)</li>
+              <li><div class="check-icon verde">✓</div> Lista de eletrodomésticos existentes ou que serão adquiridos</li>
+              <li><div class="check-icon verde">✓</div> Orçamento disponível (faixa)</li>
+              <li><div class="check-icon verde">✓</div> Prazo esperado de entrega</li>
+              <li><div class="check-icon verde">✓</div> Número de moradores e necessidades especiais (PNE, crianças pequenas)</li>
+              <li><div class="check-icon amarelo">!</div> Obras em andamento? Se sim, em qual fase está?</li>
+            </ul>
+            <div class="alerta-box">
+              <strong>Atenção:</strong> Nunca iniciar medição sem antes ter feito o briefing completo. Saber o que o cliente quer evita visitas desnecessárias.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="fase" onclick="toggleFase(this)">
+      <div class="fase-line">
+        <div class="fase-dot">02</div>
+        <div class="fase-connector"></div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-card">
+          <div class="fase-header">
+            <div class="fase-header-left">
+              <span class="fase-tag tag-planejamento">Planejamento</span>
+              <span class="fase-title">Visita Técnica & Medição</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="fase-prazo">⏱ 1 dia útil</span>
+              <span class="fase-toggle">▾</span>
+            </div>
+          </div>
+          <div class="fase-content">
+            <p class="fase-sub-title">O que medir e registrar</p>
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Largura, altura e profundidade de todas as paredes do ambiente</li>
+              <li><div class="check-icon verde">✓</div> Posição e medida de todas as janelas (altura do peitoril, vão livre)</li>
+              <li><div class="check-icon verde">✓</div> Posição e medida de todas as portas (folha, batente, sentido de abertura)</li>
+              <li><div class="check-icon verde">✓</div> Localização de pontos elétricos (tomadas, interruptores, quadro)</li>
+              <li><div class="check-icon verde">✓</div> Localização de pontos hidráulicos (saída de água, esgoto, gás)</li>
+              <li><div class="check-icon verde">✓</div> Posição de colunas, vigas e sancas</li>
+              <li><div class="check-icon verde">✓</div> Altura do pé-direito e presença de rebaixos</li>
+              <li><div class="check-icon amarelo">!</div> Verificar esquadro das paredes (paredes fora de esquadro exigem ajuste no projeto)</li>
+              <li><div class="check-icon amarelo">!</div> Verificar nível do piso e presença de rodapé existente</li>
+              <li><div class="check-icon verde">✓</div> Fotografar todos os detalhes: ralos, caixas de passagem, pontos de atenção</li>
+            </ul>
+            <div class="prazo-grid">
+              <div class="prazo-item">
+                <span class="p-label">Agendamento</span>
+                <span class="p-value">D+1 do briefing</span>
+              </div>
+              <div class="prazo-item">
+                <span class="p-label">Entrega do croqui</span>
+                <span class="p-value">D+1 da visita</span>
+              </div>
+            </div>
+            <div class="info-box">
+              <strong>Dica:</strong> Use laser a trena e registre tudo em formulário padrão. Tire foto do medidor de gás/água e painel elétrico para referência futura.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="fase" onclick="toggleFase(this)">
+      <div class="fase-line">
+        <div class="fase-dot">03</div>
+        <div class="fase-connector"></div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-card">
+          <div class="fase-header">
+            <div class="fase-header-left">
+              <span class="fase-tag tag-projeto">Projeto</span>
+              <span class="fase-title">Pesquisa de Eletros & Materiais</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="fase-prazo">⏱ 2–3 dias úteis</span>
+              <span class="fase-toggle">▾</span>
+            </div>
+          </div>
+          <div class="fase-content">
+            <p class="fase-sub-title">Eletrodomésticos — dados a coletar</p>
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Modelo e marca exatos de cada eletrodoméstico (fogão, forno, cooktop, coifa, geladeira, lava-louças)</li>
+              <li><div class="check-icon verde">✓</div> Manual do fabricante com dimensões de embutir (vão necessário)</li>
+              <li><div class="check-icon verde">✓</div> Distâncias mínimas de ventilação (laterais, fundo, topo)</li>
+              <li><div class="check-icon verde">✓</div> Posição e tipo de tomadas/alimentação (220V, 110V, trifásico)</li>
+              <li><div class="check-icon verde">✓</div> Peso do equipamento (afeta estrutura da prateleira/base)</li>
+              <li><div class="check-icon amarelo">!</div> Confirmar com o cliente se os eletros já foram comprados ou ainda serão — isso impacta o cronograma</li>
+            </ul>
+            <p class="fase-sub-title">Materiais & Acabamentos</p>
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Definir chapa (MDF/MDP), espessura (15mm, 18mm, 25mm) e revestimento (BP, lacca, PVC, fórmica)</li>
+              <li><div class="check-icon verde">✓</div> Definir ferragens: dobradiças, corrediças, puxadores, amortecedores</li>
+              <li><div class="check-icon verde">✓</div> Definir tampo (granito, quartzito, porcelana, Corian, MDF revestido)</li>
+              <li><div class="check-icon verde">✓</div> Confirmar disponibilidade das cores/texturas junto ao fornecedor</li>
+            </ul>
+            <div class="alerta-box">
+              <strong>Atenção:</strong> Sempre baixe o gabarito de instalação do fabricante do eletrodoméstico — as medidas no site podem diferir do manual técnico.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 4 -->
+    <div class="fase" onclick="toggleFase(this)">
+      <div class="fase-line">
+        <div class="fase-dot">04</div>
+        <div class="fase-connector"></div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-card">
+          <div class="fase-header">
+            <div class="fase-header-left">
+              <span class="fase-tag tag-projeto">Projeto</span>
+              <span class="fase-title">Elaboração do Projeto (1ª versão)</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="fase-prazo">⏱ 5–8 dias úteis</span>
+              <span class="fase-toggle">▾</span>
+            </div>
+          </div>
+          <div class="fase-content">
+            <p class="fase-sub-title">O que o projeto deve conter</p>
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Planta baixa do ambiente com mobiliário</li>
+              <li><div class="check-icon verde">✓</div> Elevações frontais de todos os módulos (vista de frente)</li>
+              <li><div class="check-icon verde">✓</div> Perspectiva 3D (mínimo 2 ângulos)</li>
+              <li><div class="check-icon verde">✓</div> Cortes técnicos onde necessário (área do forno, coifa, geladeira)</li>
+              <li><div class="check-icon verde">✓</div> Detalhamento de gavetas, prateleiras e interiores</li>
+              <li><div class="check-icon verde">✓</div> Lista de materiais e acabamentos aplicados</li>
+              <li><div class="check-icon verde">✓</div> Localização de pontos elétricos/hidráulicos dentro do móvel</li>
+            </ul>
+            <div class="prazo-grid">
+              <div class="prazo-item">
+                <span class="p-label">Software comum</span>
+                <span class="p-value">Promob / Winner</span>
+              </div>
+              <div class="prazo-item">
+                <span class="p-label">Entrega da 1ª versão</span>
+                <span class="p-value">D+8 da medição</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 5 -->
+    <div class="fase" onclick="toggleFase(this)">
+      <div class="fase-line">
+        <div class="fase-dot">05</div>
+        <div class="fase-connector"></div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-card">
+          <div class="fase-header">
+            <div class="fase-header-left">
+              <span class="fase-tag tag-aprovacao">Aprovação</span>
+              <span class="fase-title">Apresentação, Alterações & Aprovação</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="fase-prazo">⏱ 5–10 dias úteis</span>
+              <span class="fase-toggle">▾</span>
+            </div>
+          </div>
+          <div class="fase-content">
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Apresentação presencial ou por videoconferência (nunca só por WhatsApp)</li>
+              <li><div class="check-icon verde">✓</div> Registrar todas as alterações solicitadas por escrito (e-mail ou formulário)</li>
+              <li><div class="check-icon amarelo">!</div> Limitar a 2 rodadas de alterações inclusas — demais cobrar à parte</li>
+              <li><div class="check-icon verde">✓</div> A cada alteração, reapresentar apenas as peças afetadas</li>
+              <li><div class="check-icon verde">✓</div> Aprovação final assinada (física ou digital — contrato ou ATA)</li>
+            </ul>
+            <div class="prazo-grid">
+              <div class="prazo-item">
+                <span class="p-label">1ª rodada de alterações</span>
+                <span class="p-value">D+3 da apresentação</span>
+              </div>
+              <div class="prazo-item">
+                <span class="p-label">Aprovação final</span>
+                <span class="p-value">D+2 da 2ª versão</span>
+              </div>
+            </div>
+            <div class="alerta-box">
+              <strong>Regra de ouro:</strong> Nada vai para produção sem aprovação escrita do cliente. Isso protege o studio de retrabalhos não remunerados.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 6 -->
+    <div class="fase" onclick="toggleFase(this)">
+      <div class="fase-line">
+        <div class="fase-dot">06</div>
+        <div class="fase-connector"></div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-card">
+          <div class="fase-header">
+            <div class="fase-header-left">
+              <span class="fase-tag tag-aprovacao">Aprovação</span>
+              <span class="fase-title">Orçamento & Contrato</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="fase-prazo">⏱ 3–5 dias úteis</span>
+              <span class="fase-toggle">▾</span>
+            </div>
+          </div>
+          <div class="fase-content">
+            <p class="fase-sub-title">O que o orçamento deve discriminar</p>
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Cada ambiente separado (cozinha, dormitório, etc.)</li>
+              <li><div class="check-icon verde">✓</div> Material + mão de obra + montagem discriminados</li>
+              <li><div class="check-icon verde">✓</div> Frete e deslocamento (se aplicável)</li>
+              <li><div class="check-icon verde">✓</div> Prazo de validade do orçamento (recomendado: 15 dias)</li>
+              <li><div class="check-icon verde">✓</div> Condições de pagamento: entrada, parcelas, saldo na entrega</li>
+              <li><div class="check-icon verde">✓</div> O que não está incluso (instalação elétrica/hidráulica, eletros)</li>
+            </ul>
+            <p class="fase-sub-title">Contrato — cláusulas essenciais</p>
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Prazo de produção e entrega com datas específicas</li>
+              <li><div class="check-icon verde">✓</div> Política de alterações pós-aprovação</li>
+              <li><div class="check-icon verde">✓</div> Garantia dos produtos e mão de obra</li>
+              <li><div class="check-icon verde">✓</div> Condições para obra não estar pronta na data combinada</li>
+              <li><div class="check-icon amarelo">!</div> Multa por atraso — tanto do cliente (acesso ao imóvel) quanto do studio</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 7 -->
+    <div class="fase" onclick="toggleFase(this)">
+      <div class="fase-line">
+        <div class="fase-dot">07</div>
+        <div class="fase-connector"></div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-card">
+          <div class="fase-header">
+            <div class="fase-header-left">
+              <span class="fase-tag tag-producao">Produção</span>
+              <span class="fase-title">Produção na Fábrica / Marcenaria</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="fase-prazo">⏱ 15–25 dias úteis</span>
+              <span class="fase-toggle">▾</span>
+            </div>
+          </div>
+          <div class="fase-content">
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Ordem de Produção emitida somente após entrada paga e projeto aprovado</li>
+              <li><div class="check-icon verde">✓</div> Conferência de chapas e materiais antes do corte</li>
+              <li><div class="check-icon verde">✓</div> Revisão da lista de corte (plano de corte otimizado)</li>
+              <li><div class="check-icon verde">✓</div> Conferência de ferragens na entrada (antes da produção)</li>
+              <li><div class="check-icon amarelo">!</div> Atualização semanal ao cliente sobre o andamento</li>
+              <li><div class="check-icon verde">✓</div> Embalagem e identificação de cada peça/módulo</li>
+              <li><div class="check-icon verde">✓</div> Conferência final do pedido antes de despachar</li>
+            </ul>
+            <div class="prazo-grid">
+              <div class="prazo-item">
+                <span class="p-label">Emissão da OP</span>
+                <span class="p-value">D+1 da entrada</span>
+              </div>
+              <div class="prazo-item">
+                <span class="p-label">Prazo médio</span>
+                <span class="p-value">20 dias úteis</span>
+              </div>
+            </div>
+            <div class="info-box">
+              <strong>Boas práticas:</strong> Mantenha cronograma visual na fábrica (quadro ou sistema). Identifique cada peça com etiqueta: ambiente, módulo, lado (E/D), cliente.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 8 -->
+    <div class="fase" onclick="toggleFase(this)">
+      <div class="fase-line">
+        <div class="fase-dot">08</div>
+        <div class="fase-connector"></div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-card">
+          <div class="fase-header">
+            <div class="fase-header-left">
+              <span class="fase-tag tag-entrega">Entrega</span>
+              <span class="fase-title">Entrega, Montagem & Vistoria Final</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="fase-prazo">⏱ 1–5 dias úteis</span>
+              <span class="fase-toggle">▾</span>
+            </div>
+          </div>
+          <div class="fase-content">
+            <p class="fase-sub-title">Pré-montagem — verificar</p>
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Obra concluída no ambiente (reboco, azulejo, piso, pintura)</li>
+              <li><div class="check-icon verde">✓</div> Pontos elétricos e hidráulicos no local correto conforme projeto</li>
+              <li><div class="check-icon verde">✓</div> Acesso ao imóvel garantido (elevador, escada, portaria)</li>
+              <li><div class="check-icon amarelo">!</div> Se a obra não estiver pronta, a data de montagem deve ser reagendada</li>
+            </ul>
+            <p class="fase-sub-title">Na entrega</p>
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Conferência de todas as peças antes de iniciar a montagem</li>
+              <li><div class="check-icon verde">✓</div> Montagem seguindo sequência do projeto</li>
+              <li><div class="check-icon verde">✓</div> Nivelamento e alinhamento de portas e gavetas</li>
+              <li><div class="check-icon verde">✓</div> Instalação e teste de todos os eletrodomésticos embutidos</li>
+              <li><div class="check-icon verde">✓</div> Vistoria final com o cliente presente</li>
+              <li><div class="check-icon verde">✓</div> Termo de entrega assinado + coleta do saldo</li>
+              <li><div class="check-icon verde">✓</div> Entrega de manual de uso e conservação dos móveis</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÓS ENTREGA -->
+    <div class="fase" onclick="toggleFase(this)">
+      <div class="fase-line">
+        <div class="fase-dot">✦</div>
+      </div>
+      <div class="fase-body">
+        <div class="fase-card">
+          <div class="fase-header">
+            <div class="fase-header-left">
+              <span class="fase-tag tag-pos">Pós-entrega</span>
+              <span class="fase-title">Pós-venda & Garantia</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="fase-prazo">⏱ contínuo</span>
+              <span class="fase-toggle">▾</span>
+            </div>
+          </div>
+          <div class="fase-content">
+            <ul class="checklist">
+              <li><div class="check-icon verde">✓</div> Retorno em 7 dias para verificar ajustes finos (portas, gavetas)</li>
+              <li><div class="check-icon verde">✓</div> Canal de atendimento claro para acionamento de garantia</li>
+              <li><div class="check-icon verde">✓</div> Registro fotográfico do projeto finalizado (para portfólio)</li>
+              <li><div class="check-icon verde">✓</div> Pedido de indicação e avaliação (Google, Instagram)</li>
+              <li><div class="check-icon amarelo">!</div> Garantia mínima recomendada: 1 ano para ferragens, 5 anos para estrutura</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+
+  <!-- RESUMO DE PRAZOS -->
+  <div class="resumo-prazos">
+    <h2>Resumo de Prazos — Projeto Típico</h2>
+    <table class="prazos-table">
+      <thead>
+        <tr>
+          <th>Fase</th>
+          <th>Etapa</th>
+          <th>Prazo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td>Briefing</td><td>1–2 dias úteis</td></tr>
+        <tr><td>02</td><td>Medição técnica</td><td>1 dia útil</td></tr>
+        <tr><td>03</td><td>Pesquisa de eletros e materiais</td><td>2–3 dias úteis</td></tr>
+        <tr><td>04</td><td>Elaboração do projeto (1ª versão)</td><td>5–8 dias úteis</td></tr>
+        <tr><td>05</td><td>Apresentação + alterações + aprovação</td><td>5–10 dias úteis</td></tr>
+        <tr><td>06</td><td>Orçamento + contrato + entrada</td><td>3–5 dias úteis</td></tr>
+        <tr><td>07</td><td>Produção</td><td>15–25 dias úteis</td></tr>
+        <tr><td>08</td><td>Entrega e montagem</td><td>1–5 dias úteis</td></tr>
+        <tr class="total-row"><td></td><td>TOTAL ESTIMADO</td><td>33–59 dias úteis</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ELETROS -->
+  <div class="eletros-section">
+    <div class="section-header">
+      <h2>Dados Essenciais dos Eletrodomésticos</h2>
+      <p>Informações mínimas a coletar para cada aparelho antes de iniciar o projeto</p>
+    </div>
+    <div class="eletros-grid">
+      <div class="eletro-card">
+        <h3>🔥 Fogão / Cooktop</h3>
+        <ul>
+          <li>Vão necessário na bancada <span>L × P (cm)</span></li>
+          <li>Distância mínima para coifa <span>65–75 cm</span></li>
+          <li>Ponto de gás (posição) <span>fundo/lateral</span></li>
+          <li>Alimentação elétrica <span>220V / 110V</span></li>
+          <li>Distância lateral mínima <span>ver manual</span></li>
+        </ul>
+      </div>
+      <div class="eletro-card">
+        <h3>💨 Coifa / Exaustor</h3>
+        <ul>
+          <li>Vão necessário no armário <span>L × A (cm)</span></li>
+          <li>Duto de saída de ar <span>diâmetro</span></li>
+          <li>Comprimento do duto <span>máx. recomendado</span></li>
+          <li>Ponto elétrico <span>posição</span></li>
+          <li>Altura de instalação <span>do cooktop</span></li>
+        </ul>
+      </div>
+      <div class="eletro-card">
+        <h3>🧊 Geladeira / Freezer</h3>
+        <ul>
+          <li>Dimensões (L × P × A) <span>com dobras abertas</span></li>
+          <li>Vão necessário <span>+ folgas ventilação</span></li>
+          <li>Folga lateral/topo <span>mín. 5 cm cada</span></li>
+          <li>Folga do fundo <span>mín. 5 cm</span></li>
+          <li>Ponto elétrico <span>posição</span></li>
+        </ul>
+      </div>
+      <div class="eletro-card">
+        <h3>🍽️ Lava-louças</h3>
+        <ul>
+          <li>Vão necessário <span>L × P × A (cm)</span></li>
+          <li>Entrada de água <span>posição fundo/lat.</span></li>
+          <li>Saída de esgoto <span>posição</span></li>
+          <li>Alimentação elétrica <span>220V / 110V</span></li>
+          <li>Peso com louças <span>reforço da base</span></li>
+        </ul>
+      </div>
+      <div class="eletro-card">
+        <h3>🔲 Forno Embutido</h3>
+        <ul>
+          <li>Vão necessário (recorte) <span>L × A (cm)</span></li>
+          <li>Profundidade da cavidade <span>mín. necessário</span></li>
+          <li>Ventilação lateral <span>folga mínima</span></li>
+          <li>Alimentação <span>220V / trifásico</span></li>
+          <li>Posição da tomada <span>fundo do nicho</span></li>
+        </ul>
+      </div>
+      <div class="eletro-card">
+        <h3>🫧 Micro-ondas Embutido</h3>
+        <ul>
+          <li>Vão necessário (recorte) <span>L × A (cm)</span></li>
+          <li>Profundidade da cavidade <span>mín. necessário</span></li>
+          <li>Saída de ventilação <span>frente / topo</span></li>
+          <li>Alimentação <span>220V / 110V</span></li>
+          <li>Kit de embutir incluso? <span>verificar</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENTOS -->
+  <div class="section-header">
+    <h2>Documentos do Processo</h2>
+    <p>Padronize estes documentos para profissionalizar a entrega</p>
+  </div>
+  <div class="docs-grid">
+    <div class="doc-card">
+      <div class="doc-icon">📋</div>
+      <h3>Ficha de Briefing</h3>
+      <p>Formulário padrão preenchido na 1ª reunião com o cliente.</p>
+      <ul class="doc-list">
+        <li>Dados do cliente e do imóvel</li>
+        <li>Ambientes e estilos desejados</li>
+        <li>Lista de eletros (modelo/marca)</li>
+        <li>Orçamento e prazo esperados</li>
+        <li>Referências visuais anexadas</li>
+      </ul>
+    </div>
+    <div class="doc-card">
+      <div class="doc-icon">📐</div>
+      <h3>Ficha de Medição</h3>
+      <p>Registro técnico da visita com croqui e fotos.</p>
+      <ul class="doc-list">
+        <li>Croqui do ambiente cotado</li>
+        <li>Fotos identificadas por parede</li>
+        <li>Localização de pontos elétrico/hidráulico</li>
+        <li>Observações de esquadro e nível</li>
+        <li>Assinatura do responsável</li>
+      </ul>
+    </div>
+    <div class="doc-card">
+      <div class="doc-icon">✅</div>
+      <h3>ATA de Aprovação</h3>
+      <p>Documento que formaliza a aprovação do projeto final.</p>
+      <ul class="doc-list">
+        <li>Versão do projeto aprovada</li>
+        <li>Materiais e acabamentos confirmados</li>
+        <li>Alterações solicitadas e atendidas</li>
+        <li>Data de início de produção</li>
+        <li>Assinatura do cliente</li>
+      </ul>
+    </div>
+    <div class="doc-card">
+      <div class="doc-icon">📄</div>
+      <h3>Proposta Comercial</h3>
+      <p>Orçamento detalhado com validade e condições.</p>
+      <ul class="doc-list">
+        <li>Discriminação por ambiente</li>
+        <li>Material + execução + montagem</li>
+        <li>Forma de pagamento</li>
+        <li>O que não está incluso</li>
+        <li>Validade da proposta</li>
+      </ul>
+    </div>
+    <div class="doc-card">
+      <div class="doc-icon">📃</div>
+      <h3>Contrato de Prestação</h3>
+      <p>Contrato formal assinado antes da entrada.</p>
+      <ul class="doc-list">
+        <li>Objeto e escopo do serviço</li>
+        <li>Prazos com datas específicas</li>
+        <li>Condições de pagamento</li>
+        <li>Garantias e responsabilidades</li>
+        <li>Multas e rescisão</li>
+      </ul>
+    </div>
+    <div class="doc-card">
+      <div class="doc-icon">🤝</div>
+      <h3>Termo de Entrega</h3>
+      <p>Assinado pelo cliente ao final da montagem.</p>
+      <ul class="doc-list">
+        <li>Ambientes entregues e conferidos</li>
+        <li>Eletros instalados e testados</li>
+        <li>Pendências registradas (se houver)</li>
+        <li>Prazo para correções</li>
+        <li>Saldo quitado</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  Studio Móveis Planejados — Gestão de Projetos &nbsp;|&nbsp; Todas as fases, prazos e checklists para um processo profissional do início ao fim
+</footer>
+
+<script>
+  function toggleFase(el) {
+    el.classList.toggle('aberta');
+  }
+
+  // Abrir a primeira fase por padrão
+  document.querySelector('.fase').classList.add('aberta');
+</script>
+
+</body>
+</html>
